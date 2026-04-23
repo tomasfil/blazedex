@@ -1,0 +1,11 @@
+{
+  "mcpServers": {
+    "blazedex": {
+      "command": "dotnet",
+      "args": ["C:\\tools\\blazedex-mcp\\BlazeDex.Mcp.dll"],
+      "env": {
+        "BLAZEDEX_SOLUTION": "C:\\path\\to\\YourApp.sln"
+      }
+    }
+  }
+}

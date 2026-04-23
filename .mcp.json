@@ -1,0 +1,15 @@
+{
+  "mcpServers": {
+    "blazedex": {
+      "command": "dotnet",
+      "args": [
+        "run",
+        "--project",
+        "src/BlazeDex.Mcp/BlazeDex.Mcp.csproj",
+        "-c",
+        "Release",
+        "--"
+      ]
+    }
+  }
+}

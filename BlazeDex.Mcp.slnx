@@ -1,0 +1,8 @@
+<Solution>
+  <Folder Name="/src/">
+    <Project Path="src/BlazeDex.Mcp/BlazeDex.Mcp.csproj" />
+  </Folder>
+  <Folder Name="/tests/">
+    <Project Path="tests/BlazeDex.Mcp.Tests/BlazeDex.Mcp.Tests.csproj" />
+  </Folder>
+</Solution>

@@ -1,0 +1,44 @@
+## .NET
+bin/
+obj/
+*.user
+*.suo
+.vs/
+*.cache
+
+## NuGet
+*.nupkg
+*.snupkg
+
+## Test / coverage outputs
+TestResults/
+coverage/
+.coverage
+*.log
+
+## Rider / VS Code
+.idea/
+.vscode/
+
+## BlazeDex
+.blazedex/
+
+## OS
+Thumbs.db
+.DS_Store
+
+## Python
+__pycache__/
+*.pyc
+
+.serena
+
+## Claude Code (git strategy B — companion repo at ~/.claude-configs/blazedex/)
+CLAUDE.md
+CLAUDE.local.md
+.claude/
+.learnings/
+
+## Publish
+artifacts/
+artifacts/**/*
