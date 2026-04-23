@@ -1,0 +1,5 @@
+# CODEOWNERS — auto-assigns review on PRs.
+# https://docs.github.com/en/repositories/managing-your-repositorys-settings-and-security/customizing-your-repository/about-code-owners
+
+# Default owner for every file
+*       @tomasfil

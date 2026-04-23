@@ -1,0 +1,51 @@
+# Dependabot configuration.
+# https://docs.github.com/en/code-security/dependabot/dependabot-version-updates/configuring-dependabot-version-updates
+
+version: 2
+
+updates:
+  # NuGet packages for the main project
+  - package-ecosystem: "nuget"
+    directory: "/src/BlazeDex.Mcp"
+    schedule:
+      interval: "weekly"
+      day: "monday"
+    open-pull-requests-limit: 5
+    commit-message:
+      prefix: "chore(deps)"
+    labels:
+      - "dependencies"
+    ignore:
+      # MSBL001 workaround — Microsoft.Build.* must stay pinned at 17.11.48
+      # with ExcludeAssets=runtime PrivateAssets=all. Bumping these causes
+      # MSBuildWorkspace runtime assembly-load failures. See CLAUDE.md gotchas.
+      - dependency-name: "Microsoft.Build"
+      - dependency-name: "Microsoft.Build.Framework"
+      - dependency-name: "Microsoft.Build.Tasks.Core"
+      - dependency-name: "Microsoft.Build.Utilities.Core"
+
+  # NuGet packages for the test project
+  - package-ecosystem: "nuget"
+    directory: "/tests/BlazeDex.Mcp.Tests"
+    schedule:
+      interval: "weekly"
+      day: "monday"
+    open-pull-requests-limit: 5
+    commit-message:
+      prefix: "chore(deps)"
+    labels:
+      - "dependencies"
+      - "tests"
+
+  # GitHub Actions workflow updates
+  - package-ecosystem: "github-actions"
+    directory: "/"
+    schedule:
+      interval: "weekly"
+      day: "monday"
+    open-pull-requests-limit: 5
+    commit-message:
+      prefix: "chore(ci)"
+    labels:
+      - "dependencies"
+      - "ci"

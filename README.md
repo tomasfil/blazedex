@@ -1,12 +1,89 @@
-# BlazeDex MCP
+# BlazeDex — Blazor MCP Server
 
-A Blazor/Razor-aware Model Context Protocol (MCP) server for .NET 10.
+[![License: Elastic-2.0](https://img.shields.io/badge/License-Elastic--2.0-blue.svg)](LICENSE)
+[![.NET](https://img.shields.io/badge/.NET-10.0-purple.svg)](https://dotnet.microsoft.com)
+[![MCP SDK](https://img.shields.io/badge/MCP_SDK-1.2.0-green.svg)](https://github.com/modelcontextprotocol/csharp-sdk)
+[![Release](https://img.shields.io/github/v/release/tomasfil/blazedex)](https://github.com/tomasfil/blazedex/releases)
+[![CI](https://img.shields.io/github/actions/workflow/status/tomasfil/blazedex/ci.yml?branch=main&label=ci)](https://github.com/tomasfil/blazedex/actions/workflows/ci.yml)
 
-BlazeDex gives Claude Code (and any other MCP client) semantic, low-latency
-answers about Blazor component graphs — usages, parameter passing,
-event-handler bindings, route definitions, render-mode conflicts, dead code,
-and more — without ever touching your source tree at write time except
-through one explicit edit tool.
+**A Blazor/Razor-aware Model Context Protocol server for .NET 10.**
+BlazeDex indexes your Blazor solution via Roslyn's full compilation
+pipeline and resolves every component usage, event-handler binding, and
+route back to the exact `.razor:line:column` through the Razor source
+generator's `#line` directives. No grep. No reflection. No string-match
+false positives.
+
+## Why BlazeDex
+
+> **BlazeDex vs other Blazor MCP servers**
+>
+> Reflection-based servers (Components.MCP.Blazor and similar) inspect
+> compiled assemblies — they cannot map usages back to source, cannot
+> detect render-mode conflicts across the render tree, cannot lint dead
+> routes.
+>
+> Documentation servers (Radzen MCP, MudMCP, Fluent UI Blazor MCP) mirror
+> one vendor library's documentation — they know nothing about **your**
+> code.
+>
+> BlazeDex does something neither can: it compiles **your own solution**
+> through Roslyn's `MSBuildWorkspace`, walks the Razor source generator's
+> `*.razor.g.cs` output, and exposes 20 tools that answer questions about
+> **your components, your routes, your code-behind partials** — with every
+> answer anchored to `.razor:line:column` through the Razor `#line`
+> mapping.
+
+## This is for you if
+
+- You work on a Blazor solution and use Claude Code (or any other MCP-capable AI agent)
+- You want semantic answers about component graphs — usages, parameters, render-mode conflicts, dead code — without grepping
+- You want a read-only analysis layer that never touches your source tree except through one explicit edit tool
+
+## This is NOT for you if
+
+- You want an MCP server that mirrors a specific component library's documentation (→ see [Radzen MCP](https://www.radzen.com/blazor-mcp), [Fluent UI Blazor MCP](https://dvoituron.com/2026/02/20/fluentui-blazor-mcp-server/), [MudMCP](https://github.com/mcbodge/MudMCP))
+- You want a reflection-based runtime inspector against a live app (→ see [Components.MCP.Blazor](https://github.com/SimonLiebers-Dev/Components.MCP.Blazor))
+- You're not using .NET 10 (required — we read the Razor source generator output)
+
+## Quickstart
+
+**1.** Download the latest release and extract:
+
+```bash
+gh release download v0.1.0 -p "blazedex-mcp-v0.1.0-win-x64.zip"
+mkdir -p "/c/tools/blazedex-mcp"
+unzip -o blazedex-mcp-v0.1.0-win-x64.zip -d "/c/tools/blazedex-mcp"
+```
+
+**2.** Drop this `.mcp.json` into your **Blazor project's** repo root:
+
+```json
+{
+  "mcpServers": {
+    "blazedex": {
+      "command": "dotnet",
+      "args": ["C:\\tools\\blazedex-mcp\\BlazeDex.Mcp.dll"],
+      "env": {
+        "BLAZEDEX_SOLUTION": "C:\\path\\to\\YourApp.sln"
+      }
+    }
+  }
+}
+```
+
+**3.** Ask Claude Code a question about your Blazor code:
+
+```
+Find every usage of the WidgetExample component.
+```
+
+Claude will call `find_component_usages("WidgetExample")` and return every
+`.razor:line:column` where the component is instantiated — resolved through
+the Razor generator's `#line` directives. No grep, no false positives from
+string matches in comments, no confusion between `<MyButton/>` and
+`MyButton.SomeStaticMethod()`.
+
+Full configuration, environment variables, troubleshooting: §3 onwards.
 
 ## 1. TL;DR
 
