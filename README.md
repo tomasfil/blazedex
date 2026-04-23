@@ -1,3 +1,11 @@
+<p align="center">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="assets/logo-dark.svg">
+    <source media="(prefers-color-scheme: light)" srcset="assets/logo-light.svg">
+    <img alt="BlazeDex — Blazor/Razor-aware MCP server for .NET 10" src="assets/logo-light.svg" width="500">
+  </picture>
+</p>
+
 # BlazeDex — Blazor MCP Server
 
 [![License: Elastic-2.0](https://img.shields.io/badge/License-Elastic--2.0-blue.svg)](LICENSE)

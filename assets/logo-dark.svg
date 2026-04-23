@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 500 150" role="img" aria-label="BlazeDex — Blazor/Razor-aware MCP server for .NET 10">
+  <title>BlazeDex — Blazor/Razor-aware MCP server for .NET 10</title>
+  <g transform="translate(30, 14)">
+    <path d="M 50 4 C 63 24, 76 40, 76 62 C 76 83, 66 96, 71 115 Q 60 122 50 122 Q 40 122 29 115 C 34 96, 24 83, 24 62 C 24 40, 37 24, 50 4 Z" fill="#8B5CF6"/>
+    <path d="M 50 30 C 59 46, 66 58, 66 74 C 66 88, 58 100, 61 112 Q 55 116 50 116 Q 45 116 39 112 C 42 100, 34 88, 34 74 C 34 58, 41 46, 50 30 Z" fill="#FF6B35"/>
+    <path d="M 50 58 C 55 68, 59 78, 59 88 C 59 98, 55 106, 50 108 C 45 106, 41 98, 41 88 C 41 78, 45 68, 50 58 Z" fill="#FFD166"/>
+  </g>
+  <text x="130" y="82" font-family="Inter, 'Segoe UI', system-ui, -apple-system, sans-serif" font-weight="600" font-size="64" letter-spacing="-2">
+    <tspan fill="#FF6B35">Blaze</tspan><tspan fill="#A78BFA">Dex</tspan>
+  </text>
+  <text x="132" y="112" font-family="Inter, 'Segoe UI', system-ui, -apple-system, sans-serif" font-weight="400" font-size="15" fill="#A1A1AA">Blazor/Razor-aware MCP server for .NET 10</text>
+</svg>
