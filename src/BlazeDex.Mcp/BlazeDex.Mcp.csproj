@@ -29,7 +29,7 @@
     <PackageReference Include="Microsoft.Build.Tasks.Core" Version="17.11.48" ExcludeAssets="runtime" PrivateAssets="all" />
     <PackageReference Include="Microsoft.Build.Utilities.Core" Version="17.11.48" ExcludeAssets="runtime" PrivateAssets="all" />
     <!-- WHY: override transitive System.Security.Cryptography.Xml 8.0.0 (pulled in by Microsoft.Build.Tasks.Core 17.11.48) to patch NU1903 advisories GHSA-37gx-xxp4-5rgx + GHSA-w3x6-4m5h-cxqf. Aligned on the net10.0 runtime line. -->
-    <PackageReference Include="System.Security.Cryptography.Xml" Version="10.0.7" />
+    <PackageReference Include="System.Security.Cryptography.Xml" Version="10.0.9" />
   </ItemGroup>
 
 </Project>
